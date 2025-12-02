@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Venetian Accessibility</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <img src="logo.png" alt="Venetian Accessibility Logo" class="logo">
+      <div class="header-text">
+        <h1>Venetian Accessibility</h1>
+        <p class="subtitle">WCAG 2.1 AA Compliance & Screen Reader Optimization</p>
+      </div>
+    </header>
+    
+    <main>
+      <section class="status-section">
+        <div class="status-toggle">
+          <label class="toggle-label">
+            <input type="checkbox" id="enabledToggle" checked>
+            <span class="toggle-slider"></span>
+            <span class="toggle-text">Extension Enabled</span>
+          </label>
+        </div>
+        <div id="statusMessage" class="status-message"></div>
+      </section>
+      
+      <section class="visual-features-section">
+        <h2>Visual Accessibility Features</h2>
+        <div class="feature-toggles">
+          <div class="feature-toggle-item">
+            <label class="toggle-label">
+              <input type="checkbox" id="featureTextHighlight" data-feature="textHighlight">
+              <span class="toggle-slider"></span>
+              <span class="toggle-text">Text Highlight & Word Reader (Shift+Hover, Click to read)</span>
+            </label>
+          </div>
+          <div class="feature-toggle-item">
+            <label class="toggle-label">
+              <input type="checkbox" id="featureHighContrast" data-feature="highContrast">
+              <span class="toggle-slider"></span>
+              <span class="toggle-text">High Contrast Mode</span>
+            </label>
+          </div>
+        </div>
+        <div id="textReaderSettings" class="reader-settings" style="display: none;">
+          <h3>Word Reader Settings</h3>
+          <div class="form-group">
+            <label for="readerSpeed">Reading Speed: <span id="readerSpeedValue">200</span> WPM</label>
+            <input type="range" id="readerSpeed" min="50" max="500" value="200" step="10">
+            <small class="help-text">Shift+Z: slower | Shift+X: faster</small>
+          </div>
+          <div class="form-group">
+            <label for="readerFontSize">Text Size: <span id="readerFontSizeValue">48</span>px</label>
+            <input type="range" id="readerFontSize" min="24" max="120" value="48" step="4">
+            <small class="help-text">Shift+&lt;: smaller | Shift+&gt;: larger</small>
+          </div>
+        </div>
+      </section>
+      
+      <section class="ai-mode-section">
+        <div class="status-toggle">
+          <label class="toggle-label">
+            <input type="checkbox" id="aiFeatureMode" data-feature="aiMode">
+            <span class="toggle-slider"></span>
+            <span class="toggle-text">AI Feature Mode</span>
+          </label>
+        </div>
+        <p class="section-description">Enable AI-powered accessibility enhancements (requires OpenAI API key)</p>
+      </section>
+      
+      <section id="aiConfigurationSection" class="api-section" style="display: none;">
+        <h2>OpenAI API Configuration</h2>
+        <div class="form-group">
+          <label for="apiKey">API Key:</label>
+          <input 
+            type="password" 
+            id="apiKey" 
+            placeholder="sk-..."
+            autocomplete="off"
+          >
+          <small class="help-text">
+            Your API key is stored locally and never shared. 
+            <a href="https://platform.openai.com/api-keys" target="_blank">Get your API key</a>
+          </small>
+        </div>
+        <button id="saveApiKey" class="btn btn-primary">Save API Key</button>
+      </section>
+      
+      <section id="aiFeaturesSection" class="features-section" style="display: none;">
+        <h2>AI-Powered Accessibility Features</h2>
+        <p class="section-description">Toggle individual AI features on or off:</p>
+        <div class="feature-toggles">
+          <div class="feature-toggle-item">
+            <label class="toggle-label">
+              <input type="checkbox" id="featureSemanticHTML" data-feature="semanticHTML" checked>
+              <span class="toggle-slider"></span>
+              <span class="toggle-text">Semantic HTML5 elements</span>
+            </label>
+          </div>
+          <div class="feature-toggle-item">
+            <label class="toggle-label">
+              <input type="checkbox" id="featureARIA" data-feature="aria" checked>
+              <span class="toggle-slider"></span>
+              <span class="toggle-text">ARIA labels and roles</span>
+            </label>
+          </div>
+          <div class="feature-toggle-item">
+            <label class="toggle-label">
+              <input type="checkbox" id="featureHeadings" data-feature="headings" checked>
+              <span class="toggle-slider"></span>
+              <span class="toggle-text">Proper heading hierarchy</span>
+            </label>
+          </div>
+          <div class="feature-toggle-item">
+            <label class="toggle-label">
+              <input type="checkbox" id="featureAltText" data-feature="altText" checked>
+              <span class="toggle-slider"></span>
+              <span class="toggle-text">Image alt text generation</span>
+            </label>
+          </div>
+          <div class="feature-toggle-item">
+            <label class="toggle-label">
+              <input type="checkbox" id="featureFormLabels" data-feature="formLabels" checked>
+              <span class="toggle-slider"></span>
+              <span class="toggle-text">Form label associations</span>
+            </label>
+          </div>
+          <div class="feature-toggle-item">
+            <label class="toggle-label">
+              <input type="checkbox" id="featureLandmarks" data-feature="landmarks" checked>
+              <span class="toggle-slider"></span>
+              <span class="toggle-text">Landmark regions</span>
+            </label>
+          </div>
+          <div class="feature-toggle-item">
+            <label class="toggle-label">
+              <input type="checkbox" id="featureKeyboardNav" data-feature="keyboardNav" checked>
+              <span class="toggle-slider"></span>
+              <span class="toggle-text">Keyboard navigation support</span>
+            </label>
+          </div>
+        </div>
+      </section>
+      
+      <section class="info-section">
+        <h2>About</h2>
+        <p>This extension provides accessibility enhancements for web pages. Visual features work without AI. Enable AI Feature Mode for advanced AI-powered improvements.</p>
+      </section>
+      
+      <!-- Word Reader Active Controls -->
+      <section id="readerActiveSection" class="reader-active-section" style="display: none;">
+        <h2>Word Reader Controls</h2>
+        <div class="reader-status">
+          <div class="reader-progress-display">
+            <span id="popupReaderProgress">0 / 0 words</span>
+          </div>
+          <div class="reader-control-buttons">
+            <button id="popupReaderPause" class="btn btn-secondary">Pause</button>
+            <button id="popupReaderStop" class="btn btn-danger">Stop</button>
+          </div>
+        </div>
+        <div class="reader-live-controls">
+          <div class="form-group">
+            <label for="popupReaderSpeed">Reading Speed: <span id="popupReaderSpeedValue">200</span> WPM</label>
+            <input type="range" id="popupReaderSpeed" min="50" max="500" value="200" step="10">
+            <small class="help-text">Shift+Z: slower | Shift+X: faster</small>
+          </div>
+          <div class="form-group">
+            <label for="popupReaderFontSize">Text Size: <span id="popupReaderFontSizeValue">48</span>px</label>
+            <input type="range" id="popupReaderFontSize" min="24" max="120" value="48" step="4">
+            <small class="help-text">Shift+&lt;: smaller | Shift+&gt;: larger</small>
+          </div>
+        </div>
+      </section>
+    </main>
+    
+    <footer>
+      <p class="version">Version 2.0</p>
+    </footer>
+  </div>
+  
+  <script src="popup.js"></script>
+</body>
+</html>
+
